@@ -6,14 +6,12 @@
 
 When a viewer selects a Business Unit, Scores would show the measures that
 unit tracks for the selected reporting year. The annual targets and goals file
-would list the tracked measures for each unit and year. Trend could use the
-same eligibility rule if its Measure dropdown also needs to narrow.
+would list the tracked measures for each unit and year.
 
 ## Recommended implementation
 
-1. Keep the existing annual file grain of one row per `MetricKey × GoalYear ×
-   ScopeType × ScopeKey`. For Business Unit rows, use `BusinessUnitCode` as
-   `ScopeKey`. The presence of a row means the unit tracks that measure
+1. Use Business Unit rows in the [annual file contract](handoff_parquet_generator_leading_goals_20261123.md#2-annual_targets_and_goalsparquet).
+   The presence of a row means the unit tracks that measure
    for that year, including when Target or Leading Goal is blank. An absent
    row means the measure is outside the configured list. Validate key
    uniqueness and check metric and Business Unit codes against their
@@ -21,9 +19,7 @@ same eligibility rule if its Measure dropdown also needs to narrow.
 2. Add a report-local eligibility measure. For each Scores matrix row, check
    whether the annual table contains the catalog row's `MetricKey`, the
    Reporting Month's calendar year, and the selected Business Unit's scope
-   type and code. Reuse the existing organisation scope helpers. For Platform
-   and Full Business, retain the current catalog-wide list in the first
-   version.
+   type and code. Reuse the existing organisation scope helpers.
 3. Filter the Scores matrix by the new eligibility measure alongside
    `_LG Show Row` and the existing catalog filters. Today a missing annual
    row can leave Target and Leading Goal blank while Score still returns a
@@ -70,4 +66,3 @@ The proposed behaviour requires Power BI Desktop validation.
 ## References
 
 - [Leading Goals Report Page Plans](<Leading Goals Report Page Plans.md>)
-- [Annual file contract](handoff_parquet_generator_leading_goals_20261123.md)

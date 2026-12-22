@@ -1,32 +1,16 @@
 # Leading Goals Report — Page Plans
 
-Version 0.1 | November 2026
-
 ## Purpose and authority
 
 This file owns the current page specifications, visual bindings, report-local
 interactions and scoped report validation for the Leading Goals Report.
 
-The [Master Context File](Master%20Context%20File.md) owns report-wide scope,
-source behaviour, key decisions and unresolved project questions. The
-[Backlog](Backlog.md) owns approved open work and completion evidence. The
-[build brief](HR%20Metrics%20and%20AYT%20Report%20Build%20Brief.md) remains the
-initial requirements source. This file records the evolved two-page design.
-
-Implementation inspection can confirm bindings, filters, layout and interaction
-metadata. It does not establish numerical correctness, Power BI Desktop runtime
-behaviour, publication or viewer access unless those are separately attributed.
+See [Master Context](Master%20Context%20File.md) for report-wide requirements
+and [Backlog](Backlog.md) for completion and viewer access.
 
 ## Report identity and page inventory
 
 **Report display name:** Leading Goals Report
-
-**Purpose:** Bring workforce and Ask Your Team measures together against the
-annual Target and Leading Goal applicable to the selected organisation scope.
-
-**Source models:** Published `HR_Metrics` and `AYT_Metrics` semantic models in
-the People & Capability workspace, combined through the report's composite
-model.
 
 **Canvas:** 1280 × 720 pixels.
 
@@ -52,7 +36,7 @@ so each source model receives the selection through its own dimension.
 |---|---|---|---|
 | Platform | `dim_HR_BusinessUnit[Platform]` | `dim_AYT_BusinessUnit[Platform]` | Clearable. Excludes China ME from choices and filters results in both source contexts. |
 | Business Unit | `dim_HR_BusinessUnit[BusinessUnitName]` | `dim_AYT_BusinessUnit[BusinessUnitName]` | Clearable. Excludes the Business Units listed below. |
-| Reporting Month | `dim_HR_Calendar[CalMonthYear]` | `dim_AYT_Calendar[CalMonthYear]` | Strict single-select and restricted to `HasActuals = TRUE`. |
+| Reporting Month | `dim_HR_Calendar[CalMonthYear]` | `dim_AYT_Calendar[CalMonthYear]` | Strict single-select. |
 
 The visible and hidden Business Unit slicers exclude:
 
@@ -66,23 +50,18 @@ The visible and hidden Business Unit slicers exclude:
 - `Legal`
 - `Manufacturing MX`
 
-The visible and hidden Platform slicers also exclude `China ME`. These visual
-filters limit selectable values; they do not redefine unfiltered Full Business
-or Platform calculation scope. The user confirmed earlier exclusions and
-matching figures in Desktop and reported publishing that revision. The current
-nine-entry list is saved on all four Business Unit slicers. The user confirmed
-in Power BI Desktop that `Carbon Zero and R&D` and `Legal` are no longer
-selectable on either Scores or Trend and reported publishing the updated
-Leading Goals Report. Dynamic small-unit eligibility is a separate
-investigation under BL-018.
+The organisation filters limit slicer choices while preserving the unfiltered
+Full Business and Platform calculation scopes. The saved definition contains
+the nine exclusions on all four Business Unit slicers. In Desktop, the user
+confirmed the Technologies exclusions, matching figures after the Distributor EU,
+Distributor China, Manufacturing MX and China ME exclusions, and the absence of
+Carbon Zero and R&D and Legal on both pages. The user reported publishing the
+updated report. See BL-018 for dynamic eligibility.
 
-The earliest selectable Reporting Month is January 2023 on both pages. The user
-applied a `CalYear >= 2023` visual filter in Desktop while retaining the
-actuals-only restriction and confirmed the date controls' lower bound.
-
-Clearing both organisation slicers is intended to return Full Business. Target
-and Leading Goal resolve organisation scope in this order: explicitly selected
-Business Unit, selected Platform, then `FULL_BUSINESS` when neither is filtered.
+Both visible Reporting Month slicers and Trend's Chart Date Range use HR
+`HasActuals = TRUE` and `CalYear >= 2023`. The source retains earlier history.
+Target availability imposes no upper bound. The user confirmed the lower bound
+in Desktop.
 
 ## Metric and period behaviour
 
@@ -92,23 +71,15 @@ count. The catalog owns the changing metric inventory, Shared Imperative,
 Goal Statement, display order, score type and AYT item mapping.
 
 `Score` dispatches the selected catalog row to its published HR or AYT measure.
-The Average Score row uses the AYT source model's `Avg Score` measure; the
-former report-local average measure has been removed.
-AYT question rows retain the catalog item code and approved score type. AYT
-Overall Score remains outside report scope.
+Average Score uses the AYT source model's `Avg Score`. AYT question rows retain
+the catalog item code and approved score type.
 
 `Target` and `Leading Goal` use the selected metric, calendar year and resolved
-organisation scope to read the annual target table. They display as one-decimal
-percentages.
-
-AYT reporting months resolve to the applicable survey wave. Several reporting
-months may therefore show the same AYT result. A month without an applicable
-survey is expected to return blank.
+organisation scope to read the annual target table. Scope resolves to an
+explicitly selected Business Unit, then a selected Platform, then Full Business
+when both slicers are clear. The measures display as one-decimal percentages.
 
 ## Scores page
-
-**Objective:** Show the current reporting-month Score, Target and Leading Goal
-for every active catalog row under one organisation context.
 
 ### Page specification
 
@@ -138,19 +109,12 @@ page requirements.
 - All ten Target and Leading Goal pairs for Customer Service NZ in October 2026
   matched the Parquet source.
 - Report-definition matrix bindings and filters were inspected on 24 November 2026.
-- The user confirmed representative Scores comparisons and subsequently
-  confirmed the remaining Desktop checks. AYT Average Score is not available at
-  BU level in the AYT report; the method or disposition for its subsequent
-  confirmation was not specified.
-- The user subsequently confirmed the Desktop checks after switching Average
-  Score to the AYT source model's `Avg Score` and reported publishing the model
-  and report. Individual selections and results were not supplied.
+- The user confirmed Scores comparisons and Desktop checks following the
+  `Avg Score` switch and reported publishing the updated model and report.
+  The AYT source report lacked a BU-level Average Score comparison, and
+  case-level Average Score results were not supplied.
 
 ## Trend page
-
-**Objective:** Show one selected catalog measure over an independent actuals
-date range, with its annual Target and Leading Goal, while retaining the page's
-Reporting Month snapshot.
 
 ### Page specification
 
@@ -158,7 +122,7 @@ The page contains:
 
 - The shared header and organisation controls.
 - A Between slicer on `dim_HR_Calendar[MonthStartDate]`, headed **Chart Date
-  Range**, with the slider hidden and `HasActuals = TRUE`.
+  Range**, with the slider hidden.
 - One wide, single-select **Measure** dropdown on
   `Leading Goals Metric Catalog[DisplayName]`, filtered by `_LG Show Row = 1`.
 - A **Reporting Month Score** card bound to `_LG_Measures[Score]`.
@@ -167,9 +131,6 @@ The page contains:
   `_LG_Measures[Leading Goal]` as the series.
 - A note explaining that AYT results may repeat across months covered by the
   same survey wave.
-
-The page has no Shared Imperative slicer. The Measure dropdown presents the
-eligible catalog rows directly.
 
 ### Measure and period behaviour
 
@@ -193,10 +154,6 @@ Target and Leading Goal are evaluated for each axis month's calendar year.
 Months outside the available annual target data can display Score without a
 Target or Leading Goal.
 
-The earliest selectable Chart Date Range month is January 2023, with no upper
-bound based on target availability. The user applied a `CalYear >= 2023` visual
-filter in Desktop; underlying source history is retained.
-
 ### Evidence and limits
 
 - The user supplied a Desktop screenshot showing Score, Target and Leading Goal
@@ -212,16 +169,7 @@ filter in Desktop; underlying source history is retained.
   selected Business Unit and dates after applying the lower bound.
 - Finance Voluntary Turnover Rolling 12 for January 2023 matched the HR source
   at 12.6% in both the Reporting Month Score card and chart point.
-- The user subsequently confirmed the remaining Trend source comparisons,
-  annual-line and interaction checks without providing case-level details.
-- The user confirmed the Desktop checks after the Average Score source-measure
-  switch; individual Trend selections and results were not supplied.
-
-## Validation status
-
-The user confirmed the remaining Desktop acceptance checks. Detailed selections
-and results were not supplied for each subsequently confirmed scenario.
-The user reported publishing the updated report and confirmed that the
-intended-viewer access and result check passed (BL-013). Individual viewer
-check details were not supplied.
+- The user confirmed remaining Trend source comparisons, annual-line and
+  interaction checks, including Desktop checks after the `Avg Score` switch.
+  Case-level details were not supplied.
 

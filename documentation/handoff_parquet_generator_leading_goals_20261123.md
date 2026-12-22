@@ -5,9 +5,10 @@
 - **Prepared** 2026-11-23
 - **Origin** `RPT_Leading_Goals_Report`
 - **Recipient** Parquet generator author
-- **State** CSV examples available. Generator implementation, Parquet validation, and Power BI integration are pending.
-
-Generate two Parquet files with the column names and types below. Use `MetricKey` to match the datasets. The report uses the metric list for grouping and display and the annual file for numeric targets and goals.
+The saved report model loads both Parquet files. This handoff specifies their
+contract for a recurring generator, which is pending. Use `MetricKey` to match
+the catalog to annual benchmarks. The CSV examples are local working inputs
+under `external_documentation` and are excluded from Git.
 
 ## 1. leading_goals_metrics.parquet
 
@@ -35,15 +36,18 @@ One row per **MetricKey × GoalYear × ScopeType × ScopeKey**. The [annual CSV 
 | Column | Parquet type | Required | Meaning |
 |---|---|---|---|
 | `MetricKey` | `string` | Yes | Key present in the metric list. |
-| `GoalYear` | `int32` | Yes | Four-digit calendar year. The selected Reporting Month determines this year. |
+| `GoalYear` | `int32` | Yes | Four-digit calendar year. Scores uses the Reporting Month year and the Trend line uses each axis month's year. |
 | `ScopeType` | `string` | Yes | `BusinessUnit`, `Platform`, or `FullBusiness`. |
-| `ScopeKey` | `string` | Yes | `BusinessUnitCode` for `BusinessUnit` rows. Platform and Full Business use their respective identifiers when supplied. |
+| `ScopeKey` | `string` | Yes | `BusinessUnitCode` for Business Unit rows, the HR dimension's `Platform` value for Platform rows, or `FULL_BUSINESS` for Full Business. |
 | `Target` | `double` | No | Approved target as a decimal proportion. Use null when unavailable. |
 | `LeadingGoal` | `double` | No | Approved numeric Leading Goal as a decimal proportion. Use null when unavailable. |
 
 ### Business Unit names in the source CSV
 
-The annual source CSV includes a `BusinessUnitName` column for data entry and review. It is required on `BusinessUnit` rows and can be blank on `Platform` and `FullBusiness` rows. This input-only column is additional to the fields shown in the annual example CSV.
+The current `annual_targets_and_goals.csv` is keyed by code. The planned
+name-based generator input adds an input-only `BusinessUnitName` for data entry
+and review. Under that input convention it is required for Business Unit rows
+and may be blank for other scopes.
 
 Resolve each source name against the maintained Business Unit reference before exporting. The name must resolve to exactly one `BusinessUnitCode`. If the CSV also supplies a BU code, verify that it matches the name. Reject unmatched names, ambiguous names, and mismatched name/code pairs. Preserve the reference code as text and write it to `ScopeKey`. The Parquet schema carries the code in `ScopeKey` and excludes `BusinessUnitName`. The metric list has no Business Unit fields.
 
@@ -60,4 +64,5 @@ Store 80 percent as `0.80`. Preserve a genuine zero as `0.0`. Platform and Full 
 
 ## Open decisions
 
-Confirm the maintained Business Unit lookup location, production output location, approved annual values, and the Platform and Full Business identifiers before generating production rows for those scopes. The generator and report integration are separate implementation steps.
+Confirm the maintained Business Unit lookup, the generator's production output
+location and approved annual values before using the recurring generator.

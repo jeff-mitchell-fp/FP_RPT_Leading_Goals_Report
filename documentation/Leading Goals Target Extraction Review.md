@@ -6,11 +6,18 @@ Review exceptions for goal years 2023 onward from the one-off extraction of the 
 
 The seed contains supported numeric values. A blank target is not zero. The agreed `HC_F` and `HC_M` values are Target 0.40 and Leading Goal 0.50 for every extracted business-unit/year file, including files requiring manual inspection.
 
-The Global decks supply Full Business targets and Leading Goals for 2023–2025; 2026 uses the 2025 figures by user decision. After those values were added, 380 existing rows with blank Targets received the corresponding Global Target for the same year and metric. Existing nonblank Targets and Leading Goals were preserved. Resolved missing-target flags were removed below; the seed does not identify fallback values at row level.
+The Global decks supply Full Business Targets and Leading Goals for 2023–2025.
+The user approved carrying the 2025 figures forward to 2026. The extraction
+filled 380 blank Targets with the Global Target for the same year and metric,
+preserving existing nonblank Targets and all Leading Goals. The seed has no
+row-level fallback flag.
 
 ## File and measure exceptions
 
-No file-level extraction flags remain. The user supplied screenshots for Production Engineering NZ 2024 and Information Technology 2025, confirmed the Production Engineering NZ assignment, and approved entering their values. The agreed headcount values were retained.
+The user supplied screenshots for Production Engineering NZ 2024 and
+Information Technology 2025, confirmed the Production Engineering NZ
+assignment, and approved entering the values. The agreed headcount values were
+retained.
 
 ## Validation and limitations
 

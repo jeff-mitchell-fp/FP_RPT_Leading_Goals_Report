@@ -1,5 +1,9 @@
 # HR Metrics and AYT Report Build Brief
 
+This is the original single-page prototype brief. Its acceptance scenarios
+remain the baseline for shared slicer behaviour. See [Page Plans](Leading%20Goals%20Report%20Page%20Plans.md)
+for the current Scores and Trend design and [Backlog](Backlog.md) for completion.
+
 Build a new single-page Power BI Desktop report that brings workforce and Ask Your Team (AYT) metrics together. The page has three visible slicers for Reporting Month, Business Unit and Platform. Viewers select one reporting month at a time. Reuse the published measures behind the existing visuals. Select the final metrics and layout in the new project. AYT Overall Score is out of scope.
 
 ## Source models and period behaviour
@@ -47,5 +51,3 @@ Paths below are relative to the named source repositories so the brief can trave
 - `SM_AYT_Model/documentation/AYT Model Design Document.md` §2.6 records the cross-model key alignment.
 - `SM_AYT_Model/documentation/AYT Measure Library.md` §3 records the reporting-month and survey behaviour and describes the published measure families in later sections.
 - `RPT_AYT_Report/documentation/AYT Report Page Plans.md` records the AYT visual bindings and filters to preserve when reusing a visual.
-
-This brief is based on saved definitions, project documentation and Microsoft guidance. The combined report and synced slicers still require Desktop acceptance and published viewer checks.
